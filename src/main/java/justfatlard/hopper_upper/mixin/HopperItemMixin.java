@@ -7,20 +7,26 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BlockItem.class)
-public class HopperItemMixin {
+public abstract class HopperItemMixin {
+	/** Vanilla's own test: the block can stand there, and nothing - a mob, a player - is in the way. */
+	@Shadow protected abstract boolean canPlace(BlockPlaceContext context, BlockState state);
+
 	@Inject(method = "useOn", at = @At("HEAD"), cancellable = true)
 	private void onUseOn(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
 		BlockItem self = (BlockItem) (Object) this;
@@ -51,18 +57,31 @@ public class HopperItemMixin {
 		}
 
 		BlockState state = Main.UPWARD_HOPPER_BLOCK.getStateForPlacement(placementContext);
-		if (state == null) {
+		// The replaceable check above says nothing about who is standing there: without this a
+		// hopper went down inside a mob or the player's own feet.
+		if (state == null || !this.canPlace(placementContext, state)) {
 			cir.setReturnValue(InteractionResult.FAIL);
 			return;
 		}
 
 		if (world.setBlock(pos, state, 11)) {
-			if (context.getPlayer() != null && !context.getPlayer().getAbilities().instabuild) {
-				context.getItemInHand().shrink(1);
+			ItemStack stack = context.getItemInHand();
+
+			// What the hopper item carries - a name given at an anvil - goes onto the hopper, as
+			// vanilla's own placing does, and before the stack is spent: a stack of one is empty
+			// once shrunk, with nothing left on it to read.
+			BlockEntity hopper = world.getBlockEntity(pos);
+			if (hopper != null) {
+				hopper.applyComponentsFromItemStack(stack);
+				hopper.setChanged();
 			}
 
 			if (world instanceof ServerLevel serverWorld) {
-				state.getBlock().setPlacedBy(serverWorld, pos, state, context.getPlayer(), context.getItemInHand());
+				state.getBlock().setPlacedBy(serverWorld, pos, state, context.getPlayer(), stack);
+			}
+
+			if (context.getPlayer() != null && !context.getPlayer().getAbilities().instabuild) {
+				stack.shrink(1);
 			}
 
 			SoundType soundGroup = state.getSoundType();
