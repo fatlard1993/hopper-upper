@@ -4,6 +4,10 @@
 		"No new item and no recipe: it is the hopper you already have, aimed the way nobody tries."
 	],
 	"versions": {
+		"2.0.8": [
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
+			"An upward hopper no longer goes down inside a mob or a player, and keeps a name given at an anvil when placed and when broken."
+		],
 		"2.0.7": [
 			"A mod menu icon: a hopper on a chest with its spout pointing up, wheat and a carrot climbing out of it."
 		],
