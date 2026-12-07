@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Sorter", "disguise": "minecraft:copper_golem" },
     "name": "Hopper Upper",
     "icon": "hopper-upper-justfatlard:upward_hopper",
     "about": [
