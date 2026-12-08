@@ -14,12 +14,12 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "hopper-upper-justfatlard";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -31,7 +31,7 @@ public class Main implements ModInitializer {
 
 	public static final UpwardHopperBlock UPWARD_HOPPER_BLOCK = new UpwardHopperBlock(
 		BlockBehaviour.Properties.of()
-			.sound(SoundType.METAL)
+			.sound(BlockSoundSets.METAL)
 			.strength(3.0F, 4.8F)
 			.setId(UPWARD_HOPPER_BLOCK_KEY)
 			.noOcclusion()

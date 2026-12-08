@@ -69,7 +69,7 @@ public class UpwardHopperBlock extends BaseEntityBlock implements SimpleWaterlog
 
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
-		boolean waterlogged = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
+		boolean waterlogged = context.getLevel().getFluidState(context.getClickedPos()).isSourceOfType(Fluids.WATER);
 		return this.defaultBlockState()
 			.setValue(ENABLED, true)
 			.setValue(WATERLOGGED, waterlogged);
@@ -139,7 +139,7 @@ public class UpwardHopperBlock extends BaseEntityBlock implements SimpleWaterlog
 
 	@Override
 	public FluidState getFluidState(BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
 	}
 
 	@Override
