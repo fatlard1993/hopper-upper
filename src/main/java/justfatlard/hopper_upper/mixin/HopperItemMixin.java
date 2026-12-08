@@ -12,7 +12,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -84,9 +84,9 @@ public abstract class HopperItemMixin {
 				stack.shrink(1);
 			}
 
-			SoundType soundGroup = state.getSoundType();
-			world.playSound(null, pos, soundGroup.getPlaceSound(), SoundSource.BLOCKS,
-				(soundGroup.getVolume() + 1.0F) / 2.0F, soundGroup.getPitch() * 0.8F);
+			BlockSoundSet soundGroup = state.getSounds(world);
+			soundGroup.placeSound().ifPresent(place -> world.playSound(null, pos, place.value(), SoundSource.BLOCKS,
+				(soundGroup.volume() + 1.0F) / 2.0F, soundGroup.pitch() * 0.8F));
 			world.gameEvent(context.getPlayer(), GameEvent.BLOCK_PLACE, pos);
 
 			cir.setReturnValue(InteractionResult.SUCCESS);
