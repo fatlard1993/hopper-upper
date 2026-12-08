@@ -4,6 +4,9 @@
 		"No new item and no recipe: it is the hopper you already have, aimed the way nobody tries."
 	],
 	"versions": {
+		"2.0.10": [
+			"The upward hopper is in the creative Redstone Blocks tab, straight after the hopper."
+		],
 		"2.0.9": [
 			"The demo's guide is Sorter as a copper golem, where npcd is installed."
 		],
