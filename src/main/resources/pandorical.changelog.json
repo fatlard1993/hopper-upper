@@ -3,6 +3,7 @@
 		"Hoppers can be placed pointing up. Aim at the bottom face of a block and the hopper you place lifts items instead of dropping them.",
 		"No new item and no recipe: it is the hopper you already have, aimed the way nobody tries."
 	],
+	"group": "Redstone",
 	"versions": {
 		"2.0.11": [
 			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
