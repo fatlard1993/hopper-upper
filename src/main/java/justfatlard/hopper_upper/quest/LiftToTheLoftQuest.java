@@ -36,7 +36,7 @@ public class LiftToTheLoftQuest extends VillagerQuest {
 		String[] lines = {
 			this.requesterName + ": \"The grain has to go up to the loft and I have carried it up a ladder every harvest "
 				+ "of my life. Somebody told me a hopper can be made to point upward. I did not believe them.\"",
-			this.requesterName + ": \"Hoppers go down. That is what hoppers do. But I have heard - and I would like proof - "
+			this.requesterName + ": \"Hoppers go down. That is what hoppers do. But I have heard, and I would like proof, "
 				+ "that one can be set to lift instead. Build me one and I will stop climbing.\"",
 			this.requesterName + ": \"Everything in this village falls downward and my storage is upstairs. "
 				+ "Put me a hopper in that carries the other way.\""
@@ -47,7 +47,7 @@ public class LiftToTheLoftQuest extends VillagerQuest {
 	@Override
 	public String getObjective() {
 		return "build an upward hopper near " + this.requesterName
-			+ " - aim a hopper at the block above it and it will lift instead of drop";
+			+ ": aim a hopper at the block above it and it will lift instead of drop";
 	}
 
 	@Override
