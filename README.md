@@ -26,7 +26,7 @@ With [village-quests](https://github.com/fatlard1993/village-quests) installed, 
 
 ## Features
 
-- **No new item** - uses the vanilla hopper item, no crafting needed
+- **No new item**: uses the vanilla hopper item, no crafting needed
 - Full hopper functionality:
   - 5-slot inventory with hopper GUI
   - Redstone control (disable with a signal)
