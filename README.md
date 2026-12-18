@@ -6,21 +6,17 @@ Aim a hopper at the bottom face of a block and it points up. No new item and no 
 
 ![Upward Hopper in action](img.png)
 
-## How It Works
+## How it works
 
-Place a hopper while targeting the **bottom face** of a block (looking up) and it becomes an upward hopper. No separate item or recipe needed.
+Place a hopper while looking up at the **bottom face** of a block and it becomes an upward hopper. Aimed at any other face it is a normal hopper. Broken, an upward hopper drops a regular hopper.
 
-- Place hopper targeting bottom face: Upward Hopper
-- Place hopper targeting any other face: Normal Hopper
-- Breaking an upward hopper drops a regular hopper
-
-The Upward Hopper reverses normal hopper behavior:
-- **Pulls items from below** (block or item entities)
-- **Pushes items upward** to the block above
+The upward hopper is a normal hopper run backwards:
+- **Pulls items from below**: out of the container under it, or off the ground
+- **Pushes items upward** into the block above
 
 A column of them lifts a farm's harvest into a chest on the floor above.
 
-## Learning It
+## Learning it
 
 Hoppers go down. Everyone knows hoppers go down, which is exactly why nobody tries pointing one up, and why this mod can sit installed for a year unnoticed.
 
@@ -28,11 +24,9 @@ With [village-quests](https://github.com/fatlard1993/village-quests) installed, 
 
 ## Features
 
-- **No new item**: uses the vanilla hopper item, no crafting needed
 - Full hopper functionality:
   - 5-slot inventory with hopper GUI
   - Redstone control (disable with a signal)
-  - Item entity collection from below
   - Comparator output support
   - Waterlogging
 - Stacks held in it are capped at vanilla's 64, even where a stack-size mod has lifted the limit elsewhere
@@ -41,9 +35,9 @@ With [village-quests](https://github.com/fatlard1993/village-quests) installed, 
 
 ### Pandorical
 
-It registers the Upward Hopper's block and item, and their models and textures, through Pandorical's content sync, so connecting clients render it without a hopper-upper jar of their own.
+Hopper Upper goes on the server with [Fabric API](https://modrinth.com/mod/fabric-api). It registers the Upward Hopper's block and item, and their models and textures, through Pandorical's content sync, so connecting clients render it without a hopper-upper jar of their own.
 
-**The Pandorical mod must be installed on the server and client-side.** The Upward Hopper is a real registered block, so a client without Pandorical cannot render it and cannot receive chunks containing one.
+**[Pandorical](https://github.com/fatlard1993/pandorical) must be installed on the server and client-side.** The Upward Hopper is a real registered block, so a client without Pandorical cannot render it and cannot receive chunks containing one.
 
 ### Development
 
