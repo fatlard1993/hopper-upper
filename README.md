@@ -1,6 +1,6 @@
 # Hopper Upper
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/hopper-upper"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/hopper-upper"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 Aim a hopper at the bottom face of a block and it points up. No new item and no recipe: it is the hopper you already have, aimed the way nobody tries.
 
