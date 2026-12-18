@@ -4,7 +4,7 @@
 
 Aim a hopper at the bottom face of a block and it points up. No new item and no recipe: it is the hopper you already have, aimed the way nobody tries.
 
-![Upward Hopper in action](img.png)
+![Two hoppers each set between a pair of chests: an ordinary one on the left funnelling down into the chest below, an upward one on the right funnelling up into the chest above](screenshots/hoppers.jpg)
 
 ## How it works
 
