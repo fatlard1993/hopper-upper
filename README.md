@@ -30,6 +30,7 @@ With [village-quests](https://github.com/fatlard1993/village-quests) installed, 
   - Comparator output support
   - Waterlogging
 - Stacks held in it are capped at vanilla's 64, even where a stack-size mod has lifted the limit elsewhere
+- With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) installed, the Upward Hopper can be drawn as a suspect in its Guess who game
 
 ## For server owners
 
