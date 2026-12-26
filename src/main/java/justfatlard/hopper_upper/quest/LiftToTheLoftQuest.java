@@ -1,75 +1,55 @@
 package justfatlard.hopper_upper.quest;
 
 import java.util.UUID;
-import java.util.concurrent.ThreadLocalRandom;
-import justfatlard.hopper_upper.Main;
+
 import justfatlard.village_quests.quest.VillagerQuest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
 
 /**
- * Something that carries goods upward.
+ * Goods kept on the floor, wanted higher up.
  *
- * <p>Hoppers go down. Everyone knows hoppers go down, which is exactly why
- * nobody ever tries to place one facing up, and why a mod that lets you do it
- * can sit installed for a year without being noticed. There is no recipe to
- * find and no item to hold: the discovery is entirely in where you point it.
- *
- * <p>So a farmer wants grain moved to a loft, which is the one problem a hopper
- * has never been able to solve, and the answer is the thing nobody tries.
+ * <p>Hoppers go down, and there is no recipe or item to say one can be pointed up, so somebody with
+ * a reason to want it asks. The reason is a chest or barrel of their own with things in it, and the
+ * work is done when hoppers carry from that one into another above it.
  */
 public class LiftToTheLoftQuest extends VillagerQuest {
-	/** Cheap enough to run when a dialogue opens, wide enough to cover a barn. */
-	private static final int SEARCH = 6;
+	private static final String[] FARMER = {
+		"The chickens keep getting into my %s! Would you put a chest up high, and a hopper that lifts everything into it?",
+		"Everything I grow goes in that %s on the ground, and it's getting damp. Could you have it all lifted up to a chest above?"
+	};
+	private static final String[] LIBRARIAN = {
+		"The children keep getting into my %s! Would you put a chest up high, and a hopper that lifts everything into it?",
+		"My paper is getting damp, down in that %s. Could you have it all lifted up to a chest above?"
+	};
 
-	private final BlockPos near;
+	private final BlockPos store;
+	private final String kind;
+	private final String asked;
 
-	public LiftToTheLoftQuest(String requesterName, UUID villagerUuid, BlockPos near) {
+	public LiftToTheLoftQuest(String requesterName, UUID villagerUuid, BlockPos store, String kind, boolean farmer) {
 		super(VillagerQuest.QuestType.CREATION, requesterName, villagerUuid, 6);
-		this.near = near.immutable();
+		this.store = store;
+		this.kind = kind;
+		String[] lines = farmer ? FARMER : LIBRARIAN;
+		this.asked = lines[Math.floorMod(store.hashCode(), lines.length)].formatted(kind);
 	}
 
 	@Override
 	public String getDescription() {
-		ThreadLocalRandom rng = ThreadLocalRandom.current();
-		String[] lines = {
-			this.requesterName + ": \"I carry my things up a ladder every day, and I'm tired of it! Would you build me a hopper that moves them upward?\"",
-			this.requesterName + ": \"I've heard that a hopper can point upward. Would you build one near here, so I can see it?\"",
-			this.requesterName + ": \"I want to send things up to a chest above me. Would you build me a hopper that goes up?\""
-		};
-		return lines[rng.nextInt(lines.length)];
+		return this.requesterName + ": \"" + this.asked + "\"";
 	}
 
 	@Override
 	public String getObjective() {
-		return "build a hopper that points up, within " + SEARCH + " blocks of " + this.requesterName
-			+ ". Stand below a block, look up at the bottom of it, and place the hopper there";
+		return "put a chest at least two blocks above the " + this.kind + " at x " + this.store.getX() + ", y " + this.store.getY() + ", z " + this.store.getZ()
+			+ ", and fill the gap with hoppers that point up. To point one up, look up at the bottom of the chest and place it there";
 	}
 
 	@Override
 	public boolean checkCompletion(ServerPlayer player) {
-		if (!(player.level() instanceof ServerLevel world)) return false;
-		if (liftBy(world, this.near)) return true;
-
-		Entity asker = world.getEntity(this.villagerUuid);
-		return asker != null && liftBy(world, asker.blockPosition());
-	}
-
-	private static boolean liftBy(ServerLevel world, BlockPos middle) {
-		BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-		for (int dx = -SEARCH; dx <= SEARCH; dx++) {
-			for (int dy = -SEARCH; dy <= SEARCH; dy++) {
-				for (int dz = -SEARCH; dz <= SEARCH; dz++) {
-					cursor.set(middle.getX() + dx, middle.getY() + dy, middle.getZ() + dz);
-					if (!world.isLoaded(cursor)) continue;
-
-					if (world.getBlockState(cursor).is(Main.UPWARD_HOPPER_BLOCK)) return true;
-				}
-			}
-		}
-		return false;
+		return player.level() instanceof ServerLevel world && Lift.isLifted(world, this.store);
 	}
 
 	@Override

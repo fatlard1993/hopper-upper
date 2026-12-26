@@ -20,7 +20,7 @@ A column of them lifts a farm's harvest into a chest on the floor above.
 
 Hoppers go down. Everyone knows hoppers go down, which is exactly why nobody tries pointing one up, and why this mod can sit installed for a year unnoticed.
 
-With [village-quests](https://github.com/fatlard1993/village-quests) installed, a farmer who has carried grain up a ladder every harvest of their life asks you to build them something that lifts instead. A librarian whose shelves are upstairs may ask the same. Either wants it within a few blocks of where they stood when they asked.
+With [village-quests](https://github.com/fatlard1993/village-quests) installed, a farmer or librarian with things in a chest or barrel by their bed or workplace may ask you to get them up off the floor. They tell you which one, and it is done when upward hoppers carry from it into a chest above.
 
 ## Features
 
