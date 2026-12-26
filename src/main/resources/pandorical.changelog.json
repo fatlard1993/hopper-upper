@@ -5,6 +5,9 @@
 	],
 	"group": "Redstone",
 	"versions": {
+		"2.0.16": [
+			"The upward hopper quest says how to place one, and finds it beside the villager wherever they've gone."
+		],
 		"2.0.10": [
 			"The upward hopper is in the creative Redstone Blocks tab, straight after the hopper."
 		],
