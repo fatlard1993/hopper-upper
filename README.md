@@ -38,7 +38,7 @@ With [village-quests](https://github.com/fatlard1993/village-quests) installed, 
 
 Hopper Upper goes on the server with [Fabric API](https://modrinth.com/mod/fabric-api). It registers the Upward Hopper's block and item, and their models and textures, through Pandorical's content sync, so connecting clients render it without a hopper-upper jar of their own.
 
-**[Pandorical](https://github.com/fatlard1993/pandorical) must be installed on the server and client-side.** The Upward Hopper is a real registered block, so a client without Pandorical cannot render it and cannot receive chunks containing one.
+**[Pandorical](https://github.com/fatlard1993/pandorical) must be installed on the server and client-side.** The Upward Hopper is a real registered block, and a server running Pandorical turns away a Java game without it.
 
 ### Development
 
