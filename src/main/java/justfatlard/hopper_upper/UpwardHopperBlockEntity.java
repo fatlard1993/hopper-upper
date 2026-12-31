@@ -18,13 +18,10 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.HopperMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -327,23 +324,11 @@ public class UpwardHopperBlockEntity extends BaseContainerBlockEntity {
 	@Nullable
 	private static Container getInventoryAt(Level world, BlockPos pos) {
 		BlockState state = world.getBlockState(pos);
-		Block block = state.getBlock();
-
-		if (block instanceof WorldlyContainerHolder containerHolder) {
-			return containerHolder.getContainer(state, world, pos);
-		}
-
-		if (state.hasBlockEntity()) {
-			BlockEntity blockEntity = world.getBlockEntity(pos);
-			if (blockEntity instanceof Container inventory) {
-				if (inventory instanceof ChestBlockEntity && block instanceof ChestBlock) {
-					return ChestBlock.getContainer((ChestBlock) block, state, world, pos, true);
-				}
-				return inventory;
-			}
-		}
-
-		return null;
+		boolean blockHolds = state.getBlock() instanceof WorldlyContainerHolder
+			|| state.hasBlockEntity() && world.getBlockEntity(pos) instanceof Container;
+		// The game's own hopper is asked, so a block that shuts hoppers out shuts this one out too. Not
+		// where no block holds anything: it would find minecarts, which this hopper has never served.
+		return blockHolds ? HopperBlockEntity.getContainerAt(world, pos) : null;
 	}
 
 	private static boolean isInventoryFull(Container inventory, Direction direction) {

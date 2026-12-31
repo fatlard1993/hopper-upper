@@ -8,12 +8,15 @@ import justfatlard.hopper_upper.quest.Lift;
 import justfatlard.pandorical.gametest.Smoke;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
+import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
 /** A lift is wanted only from a store with goods in it, and only one that carries them into another store is a lift. */
 public final class LiftsWantedForGoods implements FabricClientGameTest {
@@ -48,6 +51,23 @@ public final class LiftsWantedForGoods implements FabricClientGameTest {
 				Container chest = (Container) session.player().level().getBlockEntity(at[0].above(3));
 				check(chest.countItem(Items.WHEAT) == 3, "what counted as a lift carried " + chest.countItem(Items.WHEAT) + " wheat of 3");
 				for (int up = 0; up < 5; up++) session.player().level().setBlockAndUpdate(at[0].above(up), Blocks.AIR.defaultBlockState());
+
+				// Under a chest that still has its loot to roll: with Loot Ender it always will, and shuts hoppers out.
+				ServerLevel level = session.player().level();
+				level.setBlockAndUpdate(at[0].above(2), Blocks.CHEST.defaultBlockState());
+				((RandomizableContainer) level.getBlockEntity(at[0].above(2))).setLootTable(BuiltInLootTables.SIMPLE_DUNGEON, 1);
+				level.setBlockAndUpdate(at[0].above(), Main.UPWARD_HOPPER_BLOCK.defaultBlockState());
+				((Container) level.getBlockEntity(at[0].above())).setItem(0, new ItemStack(Items.WHEAT, 3));
+			});
+			session.waitTicks(60);
+			session.onServer(server -> {
+				ServerLevel level = session.player().level();
+				RandomizableContainer chest = (RandomizableContainer) level.getBlockEntity(at[0].above(2));
+				boolean shut = chest.getLootTable() != null;
+				System.out.println("[hopper-upper test] a loot chest above an upward hopper " + (shut ? "kept its loot" : "rolled its loot"));
+				check(shut == FabricLoader.getInstance().isModLoaded("loot-ender"), "the loot chest was not as Loot Ender or the game would have it");
+				check(!shut || ((Container) level.getBlockEntity(at[0].above())).countItem(Items.WHEAT) == 3, "wheat was lifted into a loot chest that shuts hoppers out");
+				for (int up = 0; up < 5; up++) level.setBlockAndUpdate(at[0].above(up), Blocks.AIR.defaultBlockState());
 			});
 		});
 		System.out.println("[hopper-upper test] PASSED LiftsWantedForGoods");

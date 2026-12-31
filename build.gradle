@@ -93,3 +93,13 @@ jar {
 
 // Smoke and full gametests, configured once for the whole suite in Pandorical.
 apply from: file("../pandorical/gametest.gradle")
+
+// Loot Ender for the tests only, where it is built beside this one: its loot chests shut hoppers out.
+dependencies {
+	def lootEnderProperties = file("../loot-ender/gradle.properties")
+	if (lootEnderProperties.exists()) {
+		def version = new Properties().with { lootEnderProperties.withInputStream { load(it) }; getProperty("mod_version").trim() }
+		def lootEnderJar = file("../loot-ender/build/libs/loot-ender-${version}.jar")
+		if (lootEnderJar.exists()) gametestRuntimeOnly files(lootEnderJar)
+	}
+}
