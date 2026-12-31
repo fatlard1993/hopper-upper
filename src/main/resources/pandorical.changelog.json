@@ -5,6 +5,9 @@
 	],
 	"group": "Redstone",
 	"versions": {
+		"2.0.18": [
+			"An upward hopper keeps out of chests that shut other hoppers out, like Loot Ender's loot chests."
+		],
 		"2.0.17": [
 			"Farmers and librarians ask for a lifting hopper only to get their own things up off the floor."
 		],
